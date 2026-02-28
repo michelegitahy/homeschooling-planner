@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+:root {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Design tokens (semantic) for Atmosphera — calm, neutral, readable */
+:root{
+  --bg: #fbf7f2;           /* off-white page background */
+  --surface: #fffdf9;      /* primary card / surface */
+  --surface-2: #fffaf6;    /* subtle alternate surface used for controls */
+
+  --text: #17221d;         /* ink / charcoal text for strong contrast */
+  --text-muted: rgba(23,34,29,0.62);
+
+  --border: rgba(23,34,29,0.06);
+  --ring: rgba(122,166,132,0.16);
+  --shadow: 0 6px 20px rgba(16,24,32,0.06);
+
+  --accent: #7aa684;
+  --accent-strong: #668a72;
+  --accent-contrast: #ffffff;
+
+  /* Back-compat aliases */
+  --bg-cream: var(--bg);
+  --text-olive: var(--text);
+  --muted-olive: var(--text-muted);
+  --card-bg: var(--surface);
+  --sage: var(--accent);
+  --glass: var(--border);
+}
+
+html, body { font-family: 'EB Garamond', Georgia, serif; }
+
+a {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Georgia, serif;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Main titles use the same font as buttons (body font) */
+h1, h2, h3 {
+  font-family: Georgia, serif;
+}
+
+h1, h2, h3 {
+  font-family: 'EB Garamond', serif;
+}
+
+/* Page titles (match prior serif look) */
+.page-title {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  color: var(--text);
+}
+
+button {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 4px 10px rgba(16,24,32,0.06);
+}
+button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16,24,32,0.08); }
+button:active { transform: translateY(0); }
+button:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+  border-color: rgba(0,0,0,0.08);
+}
+
+/* Layout / navigation */
+.home-root { max-width: 1024px; margin: 0 auto; padding: 28px; color: var(--text); }
+.site-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; position:relative }
+.site-title { display:flex; gap:12px; align-items:center }
+.site-mark { width:36px; height:36px; border-radius:8px; background:#e8f1e8; display:flex; align-items:center; justify-content:center; color:var(--text); font-weight:700 }
+.main-nav { display:flex; gap:18px; align-items:center }
+.main-nav a { color: var(--text); text-decoration:none; padding-bottom:6px }
+.main-nav a.active { border-bottom:2px solid rgba(122,166,132,0.18) }
+
+.quote-wrap { margin-bottom:18px }
+.quote-card { border-radius:12px; border:1px solid var(--border); background:#ffffff; padding:22px 24px; box-shadow:0 8px 20px rgba(16,24,32,0.04); position:relative }
+.quote-calligraphy { font-family: Georgia, serif; font-style: italic; font-size:1.35rem; font-weight: 300; color: rgba(23,34,29,0.8); line-height:1.35; margin:0 }
+.quote-calligraphy::before { content: '“'; position:absolute; left:14px; top:10px; font-size:28px; color: rgba(122,166,132,0.12); font-family: Georgia, serif; }
+.quote-source { margin-top:12px; color:var(--text-muted); text-align:right; font-size:0.95rem }
+
+/* Page layout helpers */
+.page-root { padding:20px; max-width:1200px; margin:0 auto; color:var(--text) }
+.page-header { display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:16px; flex-wrap:wrap }
+.add-subject { padding:8px 12px; border-radius:12px }
+.grid-wrap { overflow-x:auto; margin-top:14px }
+.action-bar { display:flex; gap:10px; margin-bottom:10px }
+.action-btn { padding:8px 12px; border-radius:12px; font-weight:600; cursor:pointer }
+
+/* Mobile subject list */
+.mobile-subject { background:#ffffff; border:1px solid var(--border); border-radius:12px; padding:10px }
+.mobile-days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px }
+.mobile-day { min-width:140px; background:#fffdf9; border:1px solid var(--border); border-radius:10px; padding:8px; cursor:pointer; box-shadow:0 6px 18px rgba(16,24,32,0.04) }
+.mobile-day .day-label { font-size:12px; color:var(--text-muted); margin-bottom:6px }
+.mobile-day .empty { color:var(--text-muted); font-size:13px }
+.mobile-day .items { display:flex; flex-direction:column; gap:6px }
+.mobile-day .item-title { font-size:12px; color:var(--text) }
+
+/* Week table */
+.week-table { border-collapse:separate; border-spacing:10px; width:100% }
+.week-table th { text-align:left; min-width:140px }
+.week-table .subject-col { text-align:left; min-width:160px }
+.table-cell { background:#fffdf9; border:1px solid var(--border); border-radius:14px; padding:10px; cursor:pointer; vertical-align:top; min-height:72px; box-shadow:0 6px 18px rgba(16,24,32,0.04) }
+.table-cell .empty { color:var(--text-muted); font-size:13px }
+.table-cell .items { display:flex; flex-direction:column; gap:6px }
+
+/* Cell focus for accessibility */
+.focusable { outline: none; }
+.focusable:focus { box-shadow: 0 0 0 4px var(--ring); border-color:var(--accent) }
+
+/* Books list */
+.book-list { display:flex; flex-direction:column; gap:8px }
+.book-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px; border-radius:10px; background:var(--surface); border:1px solid var(--border) }
+.book-cover { width:56px; height:82px; object-fit:cover; border-radius:6px; box-shadow:0 6px 12px rgba(16,24,32,0.04) }
+.book-text { text-align:left; font-size:0.98rem; color:var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+/* Subtopic window: group multiple books in a single card */
+.subtopic-window { padding: 6px; border-radius:8px; background: var(--surface); border:1px solid var(--border); display:flex; flex-direction:column; gap:4px }
+.book-item { display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-bottom:1px solid rgba(0,0,0,0.03); font-size:0.95rem }
+.book-item:last-child { border-bottom: none }
+.book-item .btn { padding:6px 10px; font-size:0.92rem; border-radius:8px }
+.book-text { font-size:0.96rem }
+
+.subjects-header { display:flex; justify-content:space-between; align-items:center; margin-top:8px; margin-bottom:12px }
+.subjects-row { display:flex; gap:12px; flex-wrap:wrap; padding-bottom:10px }
+.subject-card { min-width:220px; background:var(--surface); border-radius:10px; border:1px solid var(--border); padding:14px; box-shadow:0 8px 18px rgba(16,24,32,0.04); display:flex; flex-direction:column; gap:8px }
+.subject-card .chip { width:12px; height:12px; border-radius:12px }
+
+.btn { border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.btn.primary { background: var(--accent); color: var(--accent-contrast); border: none }
+.btn.secondary { background: var(--surface-2); border:1px solid var(--border) }
+.btn:disabled { opacity: 0.55; cursor: not-allowed }
+
+.btn-ghost { background: transparent; border: none; color: var(--accent); padding: 0; font-weight: 700; }
+.btn-ghost:hover { text-decoration: underline; color: var(--accent-strong); }
+.btn-ghost:disabled { color: rgba(23,34,29,0.35); }
+
+/* subtle watermark leaf in header */
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: 36px;
+  top: 10px;
+  width: 160px;
+  height: 120px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><g fill="%23e8f1e8"><path d="M8 40c20-28 48-26 68-6s20 48-6 68C40 118 12 100 8 40z"/></g></svg>');
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .subjects-row { flex-direction: column; gap: 14px }
+  .subject-card { min-width: auto; width: 100% }
+}
+
+/* Card helper */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* Screen reader only helper */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0 }
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.modal-content {
+  width: min(720px, 100%);
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(16,24,32,0.08);
+}
+.modal-header { display:flex; justify-content:space-between; align-items:center }
+.modal-header h2 { margin:0; color:var(--text) }
+.modal-controls { margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+.modal-controls select,
+.modal-controls input {
+  border-radius: 999px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  outline: none;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.03);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.modal-controls select { min-width:140px }
+.modal-controls input { flex:1; min-width:220px }
+.modal-controls input::placeholder{ color: rgba(23,34,29,0.45) }
+.modal-controls .modal-action {
+  background: var(--surface-2);
+  color: var(--text);
+  border:1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding:10px 14px;
+  border-radius:12px;
+}
+.modal-action {
+  display: inline-block;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+.modal-action:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(16,24,32,0.08); }
+.modal-action:active { transform: translateY(0); }
+.modal-action:disabled { opacity: 0.55; cursor: not-allowed }
+.modal-action.primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 8px 20px rgba(34,50,45,0.08);
+}
+.modal-action.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(16,24,32,0.04);
+}
+
+/* Action button accents used in WeeklyGrid */
+.action-green { background: var(--accent); color: var(--accent-contrast); }
+.action-amber { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.action-purple { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
